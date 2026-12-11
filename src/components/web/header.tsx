@@ -34,7 +34,7 @@ export function Header({ user }: Props) {
   const currentPageLabel = matchedLink?.title ?? formatPathToTitle(pathname);
 
   return (
-    <header className='flex h-16 shrink-0 border-b border-border/50'>
+    <header className='flex h-20 shrink-0 border-b border-border/50 bg-card'>
       <div className='flex w-full items-center justify-between px-6'>
         <h1 className='font-semibold text-xl'>{currentPageLabel}</h1>
 

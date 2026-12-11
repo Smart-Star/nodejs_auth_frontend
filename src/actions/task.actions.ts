@@ -198,9 +198,7 @@ export async function deleteTaskAction(taskId: string) {
       credentials: "include",
     });
 
-    const result = (await response.json()) as ApiResponse<{
-      tasks: SupportTasks;
-    }>;
+    const result = (await response.json()) as ApiResponse<unknown>;
 
     if (!response.ok || !result.success)
       return {

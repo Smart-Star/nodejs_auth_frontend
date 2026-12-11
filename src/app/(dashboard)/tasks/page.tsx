@@ -1,5 +1,5 @@
-import { getAllTaskAction } from "@/actions/task.actions";
 import { columns } from "@/components/dashboard/columns";
+import { getAllTaskAction } from "@/actions/task.actions";
 import { DataTable } from "@/components/dashboard/data-table";
 import { CreateTasks } from "@/components/tasks/create-tasks";
 

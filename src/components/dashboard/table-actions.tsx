@@ -8,30 +8,25 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { useState } from "react";
-import { toast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
-import { EditTaskDialog } from "./edit-task-dialog";
-import { deleteTaskAction } from "@/actions/task.actions";
+import { EditTaskDialog } from "./tasks/edit-task-dialog";
+import { DeleteTaskDialog } from "./tasks/delete-task-dialog";
 import { Trash, FilePen, EllipsisVertical } from "lucide-react";
 
 type Props = {
-  currentId: string;
+  taskId: string;
 };
 
-export function TableActions({ currentId }: Props) {
+export function TableActions({ taskId }: Props) {
   const [openEditTaskDialog, setOpenEditTaskDialog] = useState(false);
+  const [openDeleteTaskDialog, setOpenDeleteTaskDialog] = useState(false);
 
-  const handleEdit = async () => {
-    setOpenEditTaskDialog((prev) => !prev);
+  const handleEditTask = () => {
+    setOpenEditTaskDialog(true);
   };
 
-  const handleDelete = async () => {
-    const result = await deleteTaskAction(currentId);
-
-    toast.add({
-      type: result.success ? "success" : "error",
-      description: result.message,
-    });
+  const handleDeleteTask = () => {
+    setOpenDeleteTaskDialog(true);
   };
 
   return (
@@ -47,10 +42,10 @@ export function TableActions({ currentId }: Props) {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align='end' className='w-32'>
-          <DropdownMenuItem onClick={handleEdit}>
+          <DropdownMenuItem onClick={handleEditTask}>
             <FilePen /> Edit
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={handleDelete} variant='destructive'>
+          <DropdownMenuItem onClick={handleDeleteTask} variant='destructive'>
             <Trash /> Delete
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -58,8 +53,15 @@ export function TableActions({ currentId }: Props) {
 
       {openEditTaskDialog && (
         <EditTaskDialog
-          taskId={currentId}
+          taskId={taskId}
           setOpenEditTaskDialog={setOpenEditTaskDialog}
+        />
+      )}
+
+      {openDeleteTaskDialog && (
+        <DeleteTaskDialog
+          taskId={taskId}
+          setOpenDeleteTaskDialog={setOpenDeleteTaskDialog}
         />
       )}
     </>

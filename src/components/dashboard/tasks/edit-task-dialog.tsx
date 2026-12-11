@@ -13,7 +13,7 @@ import * as z from "zod";
 import { toast } from "@/components/ui/toast";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { SubmitButton } from "../auth/submit-button";
+import { SubmitButton } from "../../auth/submit-button";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { taskSchema } from "@/validation/tasks.schema";
@@ -28,8 +28,6 @@ type Props = {
 export function EditTaskDialog({ taskId, setOpenEditTaskDialog }: Props) {
   const editTaskMutation = useEditTask();
   const { data: currentTask } = useGetSingleTask(taskId);
-
-  console.log("currentTask:", currentTask?.title);
 
   const form = useForm<z.infer<typeof taskSchema>>({
     resolver: zodResolver(taskSchema),

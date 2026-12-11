@@ -102,6 +102,6 @@ export const columns = columnHelper.columns([
 
   columnHelper.display({
     id: "actions",
-    cell: ({ row }) => <TableActions currentId={row.original.id} />,
+    cell: ({ row }) => <TableActions taskId={row.original.id} />,
   }),
 ]);

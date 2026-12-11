@@ -46,6 +46,7 @@ export function useGetSingleTask(taskId: string) {
     queryKey: ["getSingleTask", taskId],
     queryFn: async () => {
       const response = await getSingleTaskAction(taskId);
+      console.log("getSingleTaskAction response:", response);
       if (!response.success)
         throw new Error(response.message ?? "Unable to get task.");
 
@@ -86,10 +87,10 @@ export function useDeleteTask() {
 
       return response;
     },
-    onSuccess: async () => {
+    onSuccess: async (_data, variables) => {
       await queryClient.invalidateQueries({ queryKey: ["getAllTasks"] });
-      await queryClient.invalidateQueries({
-        queryKey: ["getSingleTask"],
+      queryClient.removeQueries({
+        queryKey: ["getSingleTask", variables.taskId],
       });
     },
   });
