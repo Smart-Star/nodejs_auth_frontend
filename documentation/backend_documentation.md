@@ -1,194 +1,185 @@
 Directory structure:
 └── smart-star-nodejs_auth/
-    ├── docker-compose.yml
-    ├── package.json
-    ├── tsconfig.json
-    ├── Guides/
-    │   ├── folder-structure-guide.md
-    │   ├── nextjs-frontend-integration.md
-    │   ├── sql-queries-guide.md
-    │   ├── node-pg-migrate/
-    │   │   └── README.md
-    │   └── zod/
-    │       └── README.md
-    ├── migrations/
-    │   ├── 001_enable_pgcrypto.sql
-    │   ├── 002_create_users_table.sql
-    │   ├── 003_create_support_tasks_table.sql
-    │   └── 004_create_banners_table.sql
-    └── src/
-        ├── app.ts
-        ├── server.ts
-        ├── config/
-        │   └── env.ts
-        ├── lib/
-        │   ├── cloudinary.ts
-        │   ├── db.ts
-        │   ├── google.ts
-        │   ├── jwt.ts
-        │   ├── logger.ts
-        │   ├── redis.ts
-        │   └── caching/
-        │       ├── banner.cache.ts
-        │       └── user.task.cache.ts
-        ├── middleware/
-        │   ├── admin.middleware.ts
-        │   ├── auth.middleware.ts
-        │   ├── banner.middleware.ts
-        │   ├── error-handler.ts
-        │   └── not-found.ts
-        ├── queues/
-        │   └── delete-cloudinary-image.queue.ts
-        ├── repositories/
-        │   ├── admin.banner.repository.ts
-        │   ├── admin.task.repository.ts
-        │   ├── admin.users.repository.ts
-        │   ├── user.repository.ts
-        │   └── user.task.repository.ts
-        ├── routes/
-        │   ├── admin.banner.routes.ts
-        │   ├── admin.task.routes.ts
-        │   ├── admin.users.routes.ts
-        │   ├── auth.routes.ts
-        │   ├── health.routes.ts
-        │   ├── index.ts
-        │   └── user.task.routes.ts
-        ├── services/
-        │   ├── admin.banner.service.ts
-        │   ├── admin.task.service.ts
-        │   ├── admin.users.service.ts
-        │   ├── auth.service.ts
-        │   └── user.task.service.ts
-        ├── types/
-        │   ├── banner.types.ts
-        │   ├── express.d.ts
-        │   ├── google.types.ts
-        │   ├── task.types.ts
-        │   └── user.types.ts
-        ├── utils/
-        │   └── constants.ts
-        ├── validation/
-        │   ├── auth.schema.ts
-        │   ├── banner.schema.ts
-        │   └── task.schema.ts
-        └── workers/
-            └── delete-cloudinary-image.worker.ts
+├── docker-compose.yml
+├── package.json
+├── tsconfig.json
+├── Guides/
+│ ├── folder-structure-guide.md
+│ ├── nextjs-frontend-integration.md
+│ ├── sql-queries-guide.md
+│ ├── node-pg-migrate/
+│ │ └── README.md
+│ └── zod/
+│ └── README.md
+├── migrations/
+│ ├── 001_enable_pgcrypto.sql
+│ ├── 002_create_users_table.sql
+│ ├── 003_create_support_tasks_table.sql
+│ └── 004_create_banners_table.sql
+└── src/
+├── app.ts
+├── server.ts
+├── config/
+│ └── env.ts
+├── lib/
+│ ├── cloudinary.ts
+│ ├── db.ts
+│ ├── google.ts
+│ ├── jwt.ts
+│ ├── logger.ts
+│ ├── redis.ts
+│ └── caching/
+│ ├── banner.cache.ts
+│ └── user.task.cache.ts
+├── middleware/
+│ ├── admin.middleware.ts
+│ ├── auth.middleware.ts
+│ ├── banner.middleware.ts
+│ ├── error-handler.ts
+│ └── not-found.ts
+├── queues/
+│ └── delete-cloudinary-image.queue.ts
+├── repositories/
+│ ├── admin.banner.repository.ts
+│ ├── admin.task.repository.ts
+│ ├── admin.users.repository.ts
+│ ├── user.repository.ts
+│ └── user.task.repository.ts
+├── routes/
+│ ├── admin.banner.routes.ts
+│ ├── admin.task.routes.ts
+│ ├── admin.users.routes.ts
+│ ├── auth.routes.ts
+│ ├── health.routes.ts
+│ ├── index.ts
+│ └── user.task.routes.ts
+├── services/
+│ ├── admin.banner.service.ts
+│ ├── admin.task.service.ts
+│ ├── admin.users.service.ts
+│ ├── auth.service.ts
+│ └── user.task.service.ts
+├── types/
+│ ├── banner.types.ts
+│ ├── express.d.ts
+│ ├── google.types.ts
+│ ├── task.types.ts
+│ └── user.types.ts
+├── utils/
+│ └── constants.ts
+├── validation/
+│ ├── auth.schema.ts
+│ ├── banner.schema.ts
+│ └── task.schema.ts
+└── workers/
+└── delete-cloudinary-image.worker.ts
 
 ================================================
 FILE: docker-compose.yml
 ================================================
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: nodejs-capstone-postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: nodejs-capstone
-    ports:
-      - "5441:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-  redis:
-    image: redis:7-alpine
-    container_name: nodejs-capstone-redis
-    restart: unless-stopped
-    ports:
-      - "6385:6379"
-    volumes:
-      - redis_data:/data
+postgres:
+image: postgres:16-alpine
+container_name: nodejs-capstone-postgres
+restart: unless-stopped
+environment:
+POSTGRES_USER: postgres
+POSTGRES_PASSWORD: postgres
+POSTGRES_DB: nodejs-capstone
+ports: - "5441:5432"
+volumes: - postgres_data:/var/lib/postgresql/data
+redis:
+image: redis:7-alpine
+container_name: nodejs-capstone-redis
+restart: unless-stopped
+ports: - "6385:6379"
+volumes: - redis_data:/data
 
 volumes:
-  postgres_data:
-  redis_data:
-
-
+postgres_data:
+redis_data:
 
 ================================================
 FILE: package.json
 ================================================
 {
-  "name": "node/express auth and file_upload",
-  "version": "1.0.0",
-  "description": "",
-  "main": "dist/server.js",
-  "scripts": {
-    "build": "tsc",
-    "dev": "tsx --watch src/server.ts",
-    "start": "node dist/server.js",
-    "docker-up": "docker compose up -d",
-    "docker-down": "docker compose down",
-    "migrate": "npx node-pg-migrate up",
-    "migrate:down": "npx node-pg-migrate down",
-    "migrate:create": "npx node-pg-migrate create",
-    "migrate:redo": "npx node-pg-migrate redo",
-    "psql": "psql -h localhost -p 5441 -U postgres -d nodejs-capstone",
-    "worker": "tsx src/workers/delete-cloudinary-image.worker.ts"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {
-    "@types/bcrypt": "^6.0.0",
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/multer": "^2.2.0",
-    "@types/node": "^26.1.1",
-    "@types/pg": "^8.20.3",
-    "node-pg-migrate": "^9.0.0",
-    "pino-pretty": "^13.1.3",
-    "tsx": "^4.23.0",
-    "typescript": "^6.0.3"
-  },
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "bullmq": "^6.3.4",
-    "cloudinary": "^2.11.0",
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "google-auth-library": "^11.2.0",
-    "ioredis": "^6.0.0",
-    "jsonwebtoken": "^9.0.3",
-    "multer": "^2.3.0",
-    "pg": "^8.22.0",
-    "pino": "^10.3.1",
-    "zod": "^4.4.3"
-  }
+"name": "node/express auth and file_upload",
+"version": "1.0.0",
+"description": "",
+"main": "dist/server.js",
+"scripts": {
+"build": "tsc",
+"dev": "tsx --watch src/server.ts",
+"start": "node dist/server.js",
+"docker-up": "docker compose up -d",
+"docker-down": "docker compose down",
+"migrate": "npx node-pg-migrate up",
+"migrate:down": "npx node-pg-migrate down",
+"migrate:create": "npx node-pg-migrate create",
+"migrate:redo": "npx node-pg-migrate redo",
+"psql": "psql -h localhost -p 5441 -U postgres -d nodejs-capstone",
+"worker": "tsx src/workers/delete-cloudinary-image.worker.ts"
+},
+"keywords": [],
+"author": "",
+"license": "ISC",
+"type": "commonjs",
+"devDependencies": {
+"@types/bcrypt": "^6.0.0",
+"@types/cors": "^2.8.19",
+"@types/express": "^5.0.6",
+"@types/jsonwebtoken": "^9.0.10",
+"@types/multer": "^2.2.0",
+"@types/node": "^26.1.1",
+"@types/pg": "^8.20.3",
+"node-pg-migrate": "^9.0.0",
+"pino-pretty": "^13.1.3",
+"tsx": "^4.23.0",
+"typescript": "^6.0.3"
+},
+"dependencies": {
+"bcryptjs": "^3.0.3",
+"bullmq": "^6.3.4",
+"cloudinary": "^2.11.0",
+"cors": "^2.8.6",
+"dotenv": "^17.4.2",
+"express": "^5.2.1",
+"google-auth-library": "^11.2.0",
+"ioredis": "^6.0.0",
+"jsonwebtoken": "^9.0.3",
+"multer": "^2.3.0",
+"pg": "^8.22.0",
+"pino": "^10.3.1",
+"zod": "^4.4.3"
 }
-
-
+}
 
 ================================================
 FILE: tsconfig.json
 ================================================
 {
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "commonjs",
-    "lib": ["ES2022"],
-    "outDir": "dist",
-    "rootDir": "src",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "moduleResolution": "node",
-    "ignoreDeprecations": "6.0"
-  },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"]
+"compilerOptions": {
+"target": "ES2022",
+"module": "commonjs",
+"lib": ["ES2022"],
+"outDir": "dist",
+"rootDir": "src",
+"strict": true,
+"esModuleInterop": true,
+"skipLibCheck": true,
+"forceConsistentCasingInFileNames": true,
+"resolveJsonModule": true,
+"moduleResolution": "node",
+"ignoreDeprecations": "6.0"
+},
+"include": ["src/**/*"],
+"exclude": ["node_modules", "dist"]
 }
-
-
 
 ================================================
 FILE: Guides/folder-structure-guide.md
 ================================================
+
 # Project Architecture & Folder Guide
 
 This document explains the purpose of each directory in this backend application. This setup utilizes a **Layered Architecture (Repository-Service Pattern)**, which separates concerns to ensure the codebase remains maintainable, testable, and scalable as the project grows.
@@ -301,11 +292,10 @@ src/
         └── support.repository.ts
 ```
 
-
-
 ================================================
 FILE: Guides/nextjs-frontend-integration.md
 ================================================
+
 # Connect a Next.js + shadcn UI to this API
 
 This guide covers the existing Express API in this repository and a separate
@@ -442,24 +432,24 @@ The browser still needs a URL it can reach, such as
 All routes are prefixed with `/api`. Successful responses use JSON and
 generally include `success`, with returned values under `data`.
 
-| Feature | Method and path | Authentication | Request |
-| --- | --- | --- | --- |
-| Health check | `GET /api/health` | No | — |
-| Register | `POST /api/auth/register` | No | `{ "email": "...", "password": "..." }` |
-| Log in | `POST /api/auth/login` | No | `{ "email": "...", "password": "..." }` |
-| Google login | `GET /api/auth/google` | No | Browser navigation/redirect |
-| Current user | `GET /api/auth/me` | Admin token | Bearer token |
-| List tasks | `GET /api/tasks` | User token | Bearer token |
-| Create task | `POST /api/tasks` | User token | `{ "title": "..." }` |
-| Get task | `GET /api/tasks/:taskId` | User token | Bearer token |
-| Rename task | `PATCH /api/tasks/:taskId` | User token | `{ "title": "..." }` |
-| Delete task | `DELETE /api/tasks/:taskId` | User token | Bearer token |
-| Admin task list | `GET /api/admin/tasks` | Admin token | Optional `search` and `status` query parameters |
-| Admin task status | `PATCH /api/admin/tasks/:taskId/status` | Admin token | `{ "status": "IN_PROGRESS" }` |
-| Admin users | `GET /api/admin/users` | Admin token | Bearer token |
-| List banners | `GET /api/admin/banners` | Admin token | Bearer token |
-| Upload banner | `POST /api/admin/banners` | Admin token | Multipart form field named `image` |
-| Delete banner | `DELETE /api/admin/banners/:bannerId` | Admin token | Bearer token |
+| Feature           | Method and path                         | Authentication | Request                                         |
+| ----------------- | --------------------------------------- | -------------- | ----------------------------------------------- |
+| Health check      | `GET /api/health`                       | No             | —                                               |
+| Register          | `POST /api/auth/register`               | No             | `{ "email": "...", "password": "..." }`         |
+| Log in            | `POST /api/auth/login`                  | No             | `{ "email": "...", "password": "..." }`         |
+| Google login      | `GET /api/auth/google`                  | No             | Browser navigation/redirect                     |
+| Current user      | `GET /api/auth/me`                      | Admin token    | Bearer token                                    |
+| List tasks        | `GET /api/tasks`                        | User token     | Bearer token                                    |
+| Create task       | `POST /api/tasks`                       | User token     | `{ "title": "..." }`                            |
+| Get task          | `GET /api/tasks/:taskId`                | User token     | Bearer token                                    |
+| Rename task       | `PATCH /api/tasks/:taskId`              | User token     | `{ "title": "..." }`                            |
+| Delete task       | `DELETE /api/tasks/:taskId`             | User token     | Bearer token                                    |
+| Admin task list   | `GET /api/admin/tasks`                  | Admin token    | Optional `search` and `status` query parameters |
+| Admin task status | `PATCH /api/admin/tasks/:taskId/status` | Admin token    | `{ "status": "IN_PROGRESS" }`                   |
+| Admin users       | `GET /api/admin/users`                  | Admin token    | Bearer token                                    |
+| List banners      | `GET /api/admin/banners`                | Admin token    | Bearer token                                    |
+| Upload banner     | `POST /api/admin/banners`               | Admin token    | Multipart form field named `image`              |
+| Delete banner     | `DELETE /api/admin/banners/:bannerId`   | Admin token    | Bearer token                                    |
 
 Task statuses are `OPEN`, `IN_PROGRESS`, and `RESOLVED`. Task titles must be
 3–150 characters. Passwords must be at least 6 characters. Banner uploads
@@ -521,7 +511,9 @@ export async function apiRequest<T>(
 
   const result = (await response.json()) as ApiResponse<T>;
   if (!response.ok) {
-    throw new Error(result.message ?? `API request failed (${response.status})`);
+    throw new Error(
+      result.message ?? `API request failed (${response.status})`,
+    );
   }
 
   return result;
@@ -585,19 +577,31 @@ configuration in non-`NEXT_PUBLIC_` variables.
 For creating, renaming, and deleting tasks:
 
 ```ts
-await apiRequest<{ task: Task }>("/tasks", {
-  method: "POST",
-  body: JSON.stringify({ title }),
-}, token);
+await apiRequest<{ task: Task }>(
+  "/tasks",
+  {
+    method: "POST",
+    body: JSON.stringify({ title }),
+  },
+  token,
+);
 
-await apiRequest<{ task: Task }>(`/tasks/${taskId}`, {
-  method: "PATCH",
-  body: JSON.stringify({ title }),
-}, token);
+await apiRequest<{ task: Task }>(
+  `/tasks/${taskId}`,
+  {
+    method: "PATCH",
+    body: JSON.stringify({ title }),
+  },
+  token,
+);
 
-await apiRequest<never>(`/tasks/${taskId}`, {
-  method: "DELETE",
-}, token);
+await apiRequest<never>(
+  `/tasks/${taskId}`,
+  {
+    method: "DELETE",
+  },
+  token,
+);
 ```
 
 After a mutation, update or refetch the task list so the UI reflects the
@@ -624,10 +628,14 @@ For a banner upload:
 const formData = new FormData();
 formData.append("image", file);
 
-await apiRequest<{ banner: unknown }>("/admin/banners", {
-  method: "POST",
-  body: formData,
-}, token);
+await apiRequest<{ banner: unknown }>(
+  "/admin/banners",
+  {
+    method: "POST",
+    body: formData,
+  },
+  token,
+);
 ```
 
 Restrict admin screens in the UI for a better experience, but do not treat
@@ -665,11 +673,10 @@ middleware is what protects data and actions.
 - [Admin banner routes](../src/routes/admin.banner.routes.ts)
 - [Environment validation](../src/config/env.ts)
 
-
-
 ================================================
 FILE: Guides/sql-queries-guide.md
 ================================================
+
 # SQL Inspection Guide
 
 This note explains how to connect to the PostgreSQL database in this project and run SQL queries to inspect what tables already exist.
@@ -799,11 +806,10 @@ SELECT * FROM migrations;
 
 That tells you whether the migration history was recorded in the database.
 
-
-
 ================================================
 FILE: Guides/node-pg-migrate/README.md
 ================================================
+
 # node-pg-migrate Setup and Project Changes
 
 This guide explains how to replace the handwritten migration runner in this project with `node-pg-migrate`.
@@ -921,11 +927,10 @@ npx node-pg-migrate create add_users_table --sql-file
 
 This is the migration-level replacement for the current custom script setup.
 
-
-
 ================================================
 FILE: Guides/zod/README.md
 ================================================
+
 # Zod Setup and Project Changes
 
 This document describes how to set up Zod and where to make exact changes in the project.
@@ -1180,52 +1185,46 @@ Files to update for the Zod migration:
 
 These changes replace custom validation and custom error behavior with Zod and standard runtime errors.
 
-
-
 ================================================
 FILE: migrations/001_enable_pgcrypto.sql
 ================================================
 CREATE EXTENSION if NOT EXISTS "pgcrypto";
 
-
 ================================================
 FILE: migrations/002_create_users_table.sql
 ================================================
 CREATE TABLE users (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  email VARCHAR(225) NOT NULL UNIQUE,
-  password_hash TEXT,
-  google_id VARCHAR(225) UNIQUE,
-  role VARCHAR(20) NOT NULL DEFAULT 'USER' CHECK (role IN ('USER', 'ADMIN')),
-  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+email VARCHAR(225) NOT NULL UNIQUE,
+password_hash TEXT,
+google_id VARCHAR(225) UNIQUE,
+role VARCHAR(20) NOT NULL DEFAULT 'USER' CHECK (role IN ('USER', 'ADMIN')),
+created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+updated_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
-
 
 ================================================
 FILE: migrations/003_create_support_tasks_table.sql
 ================================================
 CREATE TABLE support_tasks (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  title VARCHAR(150) NOT NULL,
-  status VARCHAR(20) NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'IN_PROGRESS', 'RESOLVED')),
-  user_id uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+title VARCHAR(150) NOT NULL,
+status VARCHAR(20) NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'IN_PROGRESS', 'RESOLVED')),
+user_id uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+updated_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
-
 
 ================================================
 FILE: migrations/004_create_banners_table.sql
 ================================================
 CREATE TABLE banners (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  image_url TEXT NOT NULL,
-  cloudinary_public_id TEXT NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+image_url TEXT NOT NULL,
+cloudinary_public_id TEXT NOT NULL,
+created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+updated_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
-
 
 ================================================
 FILE: src/app.ts
@@ -1237,21 +1236,19 @@ import { notFound } from "./middleware/not-found";
 import { errorHandler } from "./middleware/error-handler";
 
 export const createApp = () => {
-  const app = express();
+const app = express();
 
-  app.use(cors());
-  app.use(express.json());
-  app.use(express.urlencoded({ extended: true }));
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-  app.use("/api", apiRouter);
+app.use("/api", apiRouter);
 
-  app.use(notFound);
-  app.use(errorHandler);
+app.use(notFound);
+app.use(errorHandler);
 
-  return app;
+return app;
 };
-
-
 
 ================================================
 FILE: src/server.ts
@@ -1263,10 +1260,8 @@ import { logger } from "./lib/logger";
 const app = createApp();
 
 app.listen(env.port, () =>
-  logger.info(`Server is now running on http://localhost:${env.port}`),
+logger.info(`Server is now running on http://localhost:${env.port}`),
 );
-
-
 
 ================================================
 FILE: src/config/env.ts
@@ -1277,41 +1272,39 @@ import { z } from "zod";
 dotenv.config();
 
 const envSchema = z.object({
-  PORT: z.string(),
-  NODE_ENV: z.string().default("development"),
-  LOG_LEVEL: z.string().default("info"),
-  DATABASE_URL: z.url("DATABASE_URL must be a valid postgres URL"),
-  JWT_SECRET: z.string().min(1, "JWT_SECRET is required"),
-  JWT_EXPIRES_IN: z.string().default("30m"),
-  CLOUDINARY_CLOUD_NAME: z.string().min(3, "CLOUDINARY_CLOUD_NAME is required"),
-  CLOUDINARY_API_KEY: z.string().min(3, "CLOUDINARY_API_KEY is required"),
-  CLOUDINARY_SECRET: z.string().min(3, "CLOUDINARY_SECRET is required"),
-  REDIS_URL: z.string().min(3, "REDIS_URL is required"),
-  GOOGLE_CLIENT_ID: z.string().min(3, "GOOGLE_CLIENT_ID is required"),
-  GOOGLE_CLIENT_SECRET: z.string().min(3, "GOOGLE_CLIENT_SECRET is required"),
-  GOOGLE_CALLBACK_URL: z.string().min(3, "GOOGLE_CALLBACK_URL is required"),
+PORT: z.string(),
+NODE_ENV: z.string().default("development"),
+LOG_LEVEL: z.string().default("info"),
+DATABASE_URL: z.url("DATABASE_URL must be a valid postgres URL"),
+JWT_SECRET: z.string().min(1, "JWT_SECRET is required"),
+JWT_EXPIRES_IN: z.string().default("30m"),
+CLOUDINARY_CLOUD_NAME: z.string().min(3, "CLOUDINARY_CLOUD_NAME is required"),
+CLOUDINARY_API_KEY: z.string().min(3, "CLOUDINARY_API_KEY is required"),
+CLOUDINARY_SECRET: z.string().min(3, "CLOUDINARY_SECRET is required"),
+REDIS_URL: z.string().min(3, "REDIS_URL is required"),
+GOOGLE_CLIENT_ID: z.string().min(3, "GOOGLE_CLIENT_ID is required"),
+GOOGLE_CLIENT_SECRET: z.string().min(3, "GOOGLE_CLIENT_SECRET is required"),
+GOOGLE_CALLBACK_URL: z.string().min(3, "GOOGLE_CALLBACK_URL is required"),
 });
 
 const parsed = envSchema.parse(process.env);
 
 export const env = {
-  port: Number(parsed.PORT ?? 3003),
-  isProduction: parsed.NODE_ENV === "production",
-  nodeEnv: parsed.NODE_ENV,
-  logLevel: parsed.LOG_LEVEL,
-  databaseUrl: parsed.DATABASE_URL,
-  jwtSecret: parsed.JWT_SECRET,
-  jwtExpiresIn: parsed.JWT_EXPIRES_IN,
-  cloudinaryCloudName: parsed.CLOUDINARY_CLOUD_NAME,
-  cloudinaryApiKey: parsed.CLOUDINARY_API_KEY,
-  cloudinarySecret: parsed.CLOUDINARY_SECRET,
-  redisUrl: parsed.REDIS_URL,
-  googleClientId: parsed.GOOGLE_CLIENT_ID,
-  googleClientSecret: parsed.GOOGLE_CLIENT_SECRET,
-  googleRedirectUrl: parsed.GOOGLE_CALLBACK_URL,
+port: Number(parsed.PORT ?? 3003),
+isProduction: parsed.NODE_ENV === "production",
+nodeEnv: parsed.NODE_ENV,
+logLevel: parsed.LOG_LEVEL,
+databaseUrl: parsed.DATABASE_URL,
+jwtSecret: parsed.JWT_SECRET,
+jwtExpiresIn: parsed.JWT_EXPIRES_IN,
+cloudinaryCloudName: parsed.CLOUDINARY_CLOUD_NAME,
+cloudinaryApiKey: parsed.CLOUDINARY_API_KEY,
+cloudinarySecret: parsed.CLOUDINARY_SECRET,
+redisUrl: parsed.REDIS_URL,
+googleClientId: parsed.GOOGLE_CLIENT_ID,
+googleClientSecret: parsed.GOOGLE_CLIENT_SECRET,
+googleRedirectUrl: parsed.GOOGLE_CALLBACK_URL,
 } as const;
-
-
 
 ================================================
 FILE: src/lib/cloudinary.ts
@@ -1320,27 +1313,27 @@ import { v2 as cloudinary } from "cloudinary";
 import { env } from "../config/env";
 
 type UploadResult = {
-  secureUrl: string;
-  publicId: string;
+secureUrl: string;
+publicId: string;
 };
 
 // configure cloudinary
 cloudinary.config({
-  cloud_name: env.cloudinaryCloudName,
-  api_key: env.cloudinaryApiKey,
-  api_secret: env.cloudinarySecret,
+cloud_name: env.cloudinaryCloudName,
+api_key: env.cloudinaryApiKey,
+api_secret: env.cloudinarySecret,
 });
 
 export const uploadBannerImageToCloudinary = async (
-  buffer: Buffer,
-  options?: { folder?: string },
+buffer: Buffer,
+options?: { folder?: string },
 ): Promise<UploadResult> => {
-  return new Promise((resolve, reject) => {
-    const uploadStream = cloudinary.uploader.upload_stream(
-      {
-        resource_type: "image",
-        folder: options?.folder,
-      },
+return new Promise((resolve, reject) => {
+const uploadStream = cloudinary.uploader.upload_stream(
+{
+resource_type: "image",
+folder: options?.folder,
+},
 
       (error, result) => {
         if (error) {
@@ -1356,16 +1349,15 @@ export const uploadBannerImageToCloudinary = async (
     );
     // sending raw image bytes to cloudinary
     uploadStream.end(buffer);
-  });
+
+});
 };
 
 export async function deleteBannerImageFromCloudinary(
-  publicId: string,
+publicId: string,
 ): Promise<void> {
-  return cloudinary.uploader.destroy(publicId);
+return cloudinary.uploader.destroy(publicId);
 }
-
-
 
 ================================================
 FILE: src/lib/db.ts
@@ -1374,10 +1366,8 @@ import { Pool } from "pg";
 import { env } from "../config/env";
 
 export const pool = new Pool({
-  connectionString: env.databaseUrl,
+connectionString: env.databaseUrl,
 });
-
-
 
 ================================================
 FILE: src/lib/google.ts
@@ -1387,45 +1377,43 @@ import { env } from "../config/env";
 import { GoogleUserProfile } from "../types/google.types";
 
 const googleOauthClient = new OAuth2Client(
-  env.googleClientId,
-  env.googleClientSecret,
-  env.googleRedirectUrl,
+env.googleClientId,
+env.googleClientSecret,
+env.googleRedirectUrl,
 );
 
 export function getGoogleAuthUrl(): string {
-  return googleOauthClient.generateAuthUrl({
-    scope: ["openid", "email", "profile"],
-    access_type: "online",
-    prompt: "select_account",
-  });
+return googleOauthClient.generateAuthUrl({
+scope: ["openid", "email", "profile"],
+access_type: "online",
+prompt: "select_account",
+});
 }
 
 export async function getGoogleUserFromAuthCode(
-  code: string,
+code: string,
 ): Promise<GoogleUserProfile> {
-  if (!code) throw new Error("Google auth code is required.");
+if (!code) throw new Error("Google auth code is required.");
 
-  const { tokens } = await googleOauthClient.getToken(code);
-  if (!tokens.id_token)
-    throw new Error("Google login failed. Missing id_token.");
+const { tokens } = await googleOauthClient.getToken(code);
+if (!tokens.id_token)
+throw new Error("Google login failed. Missing id_token.");
 
-  // user info recieved from google
-  const ticketInfo = await googleOauthClient.verifyIdToken({
-    idToken: tokens.id_token,
-    audience: env.googleClientId,
-  });
+// user info recieved from google
+const ticketInfo = await googleOauthClient.verifyIdToken({
+idToken: tokens.id_token,
+audience: env.googleClientId,
+});
 
-  const payload = ticketInfo.getPayload();
-  if (!payload?.sub || !payload.email)
-    throw new Error("Google login failed. Invalid user profile.");
+const payload = ticketInfo.getPayload();
+if (!payload?.sub || !payload.email)
+throw new Error("Google login failed. Invalid user profile.");
 
-  return {
-    googleId: payload.sub,
-    email: payload.email.toLowerCase().trim(),
-  };
+return {
+googleId: payload.sub,
+email: payload.email.toLowerCase().trim(),
+};
 }
-
-
 
 ================================================
 FILE: src/lib/jwt.ts
@@ -1435,22 +1423,20 @@ import jwt, { SignOptions } from "jsonwebtoken";
 import { TokenPayload } from "../types/user.types";
 
 export const signAccessToken = (payload: TokenPayload): string => {
-  const options: SignOptions = {
-    expiresIn: env.jwtExpiresIn as SignOptions["expiresIn"],
-  };
+const options: SignOptions = {
+expiresIn: env.jwtExpiresIn as SignOptions["expiresIn"],
+};
 
-  return jwt.sign(payload, env.jwtSecret, options);
+return jwt.sign(payload, env.jwtSecret, options);
 };
 
 export const verifyAccessToken = (token: string): TokenPayload => {
-  try {
-    return jwt.verify(token, env.jwtSecret) as TokenPayload;
-  } catch (error) {
-    throw new Error("Invalid or expired access token.");
-  }
+try {
+return jwt.verify(token, env.jwtSecret) as TokenPayload;
+} catch (error) {
+throw new Error("Invalid or expired access token.");
+}
 };
-
-
 
 ================================================
 FILE: src/lib/logger.ts
@@ -1459,19 +1445,17 @@ import pino from "pino";
 import { env } from "../config/env";
 
 export const logger = pino({
-  level: env.logLevel,
-  transport: env.isProduction
-    ? undefined
-    : {
-        target: "pino-pretty",
-        options: {
-          colorize: true,
-          translateTime: "SYS:standard",
-        },
-      },
+level: env.logLevel,
+transport: env.isProduction
+? undefined
+: {
+target: "pino-pretty",
+options: {
+colorize: true,
+translateTime: "SYS:standard",
+},
+},
 });
-
-
 
 ================================================
 FILE: src/lib/redis.ts
@@ -1484,12 +1468,10 @@ export const redis = new Redis(env.redisUrl);
 const redisUrl = new URL(env.redisUrl);
 
 export const bullmqConnection = {
-  host: redisUrl.hostname,
-  port: Number(redisUrl.port),
-  maxRetriesPerRequest: null,
+host: redisUrl.hostname,
+port: Number(redisUrl.port),
+maxRetriesPerRequest: null,
 };
-
-
 
 ================================================
 FILE: src/lib/caching/banner.cache.ts
@@ -1498,31 +1480,29 @@ import { Banner } from "../../types/banner.types";
 import { redis } from "../redis";
 
 import {
-  ADMIN_BANNERS_CACHE_KEY,
-  ADMIN_BANNERS_CACHE_TTL_SECONDS,
+ADMIN_BANNERS_CACHE_KEY,
+ADMIN_BANNERS_CACHE_TTL_SECONDS,
 } from "../../utils/constants";
 
 export async function getBannersFromCache(): Promise<Banner[] | null> {
-  const cacheData = await redis.get(ADMIN_BANNERS_CACHE_KEY);
-  if (!cacheData) return null;
+const cacheData = await redis.get(ADMIN_BANNERS_CACHE_KEY);
+if (!cacheData) return null;
 
-  return JSON.parse(cacheData) as Banner[];
+return JSON.parse(cacheData) as Banner[];
 }
 
 export async function setBannerCache(banners: Banner[]): Promise<void> {
-  await redis.set(
-    ADMIN_BANNERS_CACHE_KEY,
-    JSON.stringify(banners),
-    "EX",
-    ADMIN_BANNERS_CACHE_TTL_SECONDS,
-  );
+await redis.set(
+ADMIN_BANNERS_CACHE_KEY,
+JSON.stringify(banners),
+"EX",
+ADMIN_BANNERS_CACHE_TTL_SECONDS,
+);
 }
 
 export async function clearBannersCache(): Promise<void> {
-  await redis.del(ADMIN_BANNERS_CACHE_KEY);
+await redis.del(ADMIN_BANNERS_CACHE_KEY);
 }
-
-
 
 ================================================
 FILE: src/lib/caching/user.task.cache.ts
@@ -1531,58 +1511,56 @@ import { Task } from "../../types/task.types";
 import { redis } from "../redis";
 
 import {
-  USER_TASKS_CACHE_KEY,
-  USER_TASKS_CACHE_TTL_SECONDS,
+USER_TASKS_CACHE_KEY,
+USER_TASKS_CACHE_TTL_SECONDS,
 } from "../../utils/constants";
 
 export async function getUserTasksFromCache(): Promise<Task[] | null> {
-  const cacheData = await redis.get(USER_TASKS_CACHE_KEY);
-  if (!cacheData) return null;
+const cacheData = await redis.get(USER_TASKS_CACHE_KEY);
+if (!cacheData) return null;
 
-  return JSON.parse(cacheData) as Task[];
+return JSON.parse(cacheData) as Task[];
 }
 
 export async function getUserTaskFromCacheById(
-  taskId: string,
+taskId: string,
 ): Promise<Task | null> {
-  const USER_TASKS_WITH_ID_CACHE_KEY = `user:task:${taskId}`;
+const USER_TASKS_WITH_ID_CACHE_KEY = `user:task:${taskId}`;
 
-  const cacheData = await redis.get(USER_TASKS_WITH_ID_CACHE_KEY);
-  if (!cacheData) return null;
+const cacheData = await redis.get(USER_TASKS_WITH_ID_CACHE_KEY);
+if (!cacheData) return null;
 
-  return JSON.parse(cacheData) as Task;
+return JSON.parse(cacheData) as Task;
 }
 
 export async function setUserTasksCache(tasks: Task[]): Promise<void> {
-  await redis.set(
-    USER_TASKS_CACHE_KEY,
-    JSON.stringify(tasks),
-    "EX",
-    USER_TASKS_CACHE_TTL_SECONDS,
-  );
+await redis.set(
+USER_TASKS_CACHE_KEY,
+JSON.stringify(tasks),
+"EX",
+USER_TASKS_CACHE_TTL_SECONDS,
+);
 }
 
 export async function setUserTaskCacheById(task: Task): Promise<void> {
-  const USER_TASKS_WITH_ID_CACHE_KEY = `user:task:${task.id}`;
+const USER_TASKS_WITH_ID_CACHE_KEY = `user:task:${task.id}`;
 
-  await redis.set(
-    USER_TASKS_WITH_ID_CACHE_KEY,
-    JSON.stringify(task),
-    "EX",
-    USER_TASKS_CACHE_TTL_SECONDS,
-  );
+await redis.set(
+USER_TASKS_WITH_ID_CACHE_KEY,
+JSON.stringify(task),
+"EX",
+USER_TASKS_CACHE_TTL_SECONDS,
+);
 }
 
 export async function clearUserTasksCache(): Promise<void> {
-  await redis.del(USER_TASKS_CACHE_KEY);
+await redis.del(USER_TASKS_CACHE_KEY);
 }
 
 export async function clearUserTasksCacheById(taskId: string): Promise<void> {
-  const USER_TASKS_WITH_ID_CACHE_KEY = `user:task:${taskId}`;
-  await redis.del(USER_TASKS_WITH_ID_CACHE_KEY);
+const USER_TASKS_WITH_ID_CACHE_KEY = `user:task:${taskId}`;
+await redis.del(USER_TASKS_WITH_ID_CACHE_KEY);
 }
-
-
 
 ================================================
 FILE: src/middleware/admin.middleware.ts
@@ -1590,19 +1568,17 @@ FILE: src/middleware/admin.middleware.ts
 import { Request, Response, NextFunction } from "express";
 
 export const isAdmin = (
-  req: Request,
-  _res: Response,
-  next: NextFunction,
+req: Request,
+\_res: Response,
+next: NextFunction,
 ): void => {
-  if (req.user?.role !== "ADMIN") {
-    next(new Error("Access denied! Admin access is required."));
-    return;
-  }
+if (req.user?.role !== "ADMIN") {
+next(new Error("Access denied! Admin access is required."));
+return;
+}
 
-  next();
+next();
 };
-
-
 
 ================================================
 FILE: src/middleware/auth.middleware.ts
@@ -1611,46 +1587,43 @@ import { Request, Response, NextFunction } from "express";
 import { verifyAccessToken } from "../lib/jwt";
 
 export const isAuthenticated = (
-  req: Request,
-  _res: Response,
-  next: NextFunction,
+req: Request,
+\_res: Response,
+next: NextFunction,
 ): void => {
-  const authHeader = req.headers.authorization;
-  if (!authHeader?.startsWith("Bearer ")) {
-    next(new Error("Access denied! Access token is required."));
-    return;
-  }
+const authHeader = req.headers.authorization;
+if (!authHeader?.startsWith("Bearer ")) {
+next(new Error("Access denied! Access token is required."));
+return;
+}
 
-  const token = authHeader.split(" ")[1];
-  req.user = verifyAccessToken(token);
+const token = authHeader.split(" ")[1];
+req.user = verifyAccessToken(token);
 
-  next();
+next();
 };
-
-
 
 ================================================
 FILE: src/middleware/banner.middleware.ts
 ================================================
 import multer from "multer";
-import { MAX_IMAGE_FILE_SIZE } from "../utils/constants";
+import { MAX_BANNER_IMAGE_FILE_SIZE } from "../utils/constants";
 
 export const uploadBannerImage = multer({
-  storage: multer.memoryStorage(),
-  limits: { fieldSize: MAX_IMAGE_FILE_SIZE },
-  fileFilter: (_req, file, cb) => {
-    if (!file.mimetype.startsWith("image/")) {
-      cb(new Error("Only image upload is allowed"));
-      return;
-    }
+storage: multer.memoryStorage(),
+limits: { fieldSize: MAX_BANNER_IMAGE_FILE_SIZE },
+fileFilter: (\_req, file, cb) => {
+if (!file.mimetype.startsWith("image/")) {
+cb(new Error("Only image upload is allowed"));
+return;
+}
 
     cb(null, true);
-  },
+
+},
 });
 
 export const uploadSingleBannerImage = uploadBannerImage.single("image");
-
-
 
 ================================================
 FILE: src/middleware/error-handler.ts
@@ -1659,49 +1632,45 @@ import { Request, Response, NextFunction } from "express";
 import { ZodError } from "zod";
 
 export const errorHandler = (
-  err: Error,
-  _req: Request,
-  res: Response,
-  _next: NextFunction,
+err: Error,
+\_req: Request,
+res: Response,
+\_next: NextFunction,
 ): void => {
-  if (err instanceof ZodError) {
-    res.status(400).json({
-      success: false,
-      message: "Validation error.",
-      errors: err.issues[0].message,
-    });
-    return;
-  }
+if (err instanceof ZodError) {
+res.status(400).json({
+success: false,
+message: "Validation error.",
+errors: err.issues[0].message,
+});
+return;
+}
 
-  if (err instanceof Error) {
-    res.status(500).json({
-      success: false,
-      message: err.message,
-    });
-    return;
-  }
+if (err instanceof Error) {
+res.status(500).json({
+success: false,
+message: err.message,
+});
+return;
+}
 
-  res.status(500).json({
-    success: false,
-    message: "Internal server error.",
-  });
+res.status(500).json({
+success: false,
+message: "Internal server error.",
+});
 };
-
-
 
 ================================================
 FILE: src/middleware/not-found.ts
 ================================================
 import { Request, Response } from "express";
 
-export const notFound = (_req: Request, res: Response): void => {
-  res.status(404).json({
-    success: false,
-    message: "Route not found.",
-  });
+export const notFound = (\_req: Request, res: Response): void => {
+res.status(404).json({
+success: false,
+message: "Route not found.",
+});
 };
-
-
 
 ================================================
 FILE: src/queues/delete-cloudinary-image.queue.ts
@@ -1712,30 +1681,29 @@ import { DELETE_CLOUDINARY_IMAGE_JOB, QUEUE_NAME } from "../utils/constants";
 import { DeleteCloudinaryImageJobDataType } from "../types/banner.types";
 
 export const deleteCloudinaryImageQueue = new Queue(QUEUE_NAME, {
-  connection: bullmqConnection,
+connection: bullmqConnection,
 });
 
 export async function addDeleteCloudinaryImageJob(
-  publicId: string,
+publicId: string,
 ): Promise<void> {
-  const jobData: DeleteCloudinaryImageJobDataType = {
-    publicId,
-  };
+const jobData: DeleteCloudinaryImageJobDataType = {
+publicId,
+};
 
-  // add one job to our queue
-  await deleteCloudinaryImageQueue.add(DELETE_CLOUDINARY_IMAGE_JOB, jobData, {
-    attempts: 3,
-    backoff: {
-      type: "exponential",
-      delay: 3000,
-    },
+// add one job to our queue
+await deleteCloudinaryImageQueue.add(DELETE_CLOUDINARY_IMAGE_JOB, jobData, {
+attempts: 3,
+backoff: {
+type: "exponential",
+delay: 3000,
+},
 
     removeOnComplete: true,
     removeOnFail: false,
-  });
+
+});
 }
-
-
 
 ================================================
 FILE: src/repositories/admin.banner.repository.ts
@@ -1744,43 +1712,41 @@ import { pool } from "../lib/db";
 import { Banner, DBBannerRow } from "../types/banner.types";
 
 export const createBanner = async (
-  imageUrl: string,
-  cloudinaryPublicId: string,
+imageUrl: string,
+cloudinaryPublicId: string,
 ): Promise<Banner | null> => {
-  const result = await pool.query<DBBannerRow>(
-    `INSERT INTO banners (image_url, cloudinary_public_id)
+const result = await pool.query<DBBannerRow>(
+`INSERT INTO banners (image_url, cloudinary_public_id)
     VALUES ($1, $2)
     RETURNING id, image_url, cloudinary_public_id, created_at`,
-    [imageUrl, cloudinaryPublicId],
-  );
+[imageUrl, cloudinaryPublicId],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
 
 export const getAllBanners = async (): Promise<Banner[] | null> => {
-  const result = await pool.query<DBBannerRow>(
-    `SELECT id, image_url, cloudinary_public_id, created_at
+const result = await pool.query<DBBannerRow>(
+`SELECT id, image_url, cloudinary_public_id, created_at
     FROM banners
     ORDER BY created_at DESC`,
-  );
+);
 
-  return result.rows ?? null;
+return result.rows ?? null;
 };
 
 export const deleteBannerById = async (
-  bannerId: string,
+bannerId: string,
 ): Promise<string | null> => {
-  const result = await pool.query<{ cloudinary_public_id: string }>(
-    `DELETE FROM banners
+const result = await pool.query<{ cloudinary_public_id: string }>(
+`DELETE FROM banners
     WHERE id = $1
     RETURNING cloudinary_public_id`,
-    [bannerId],
-  );
+[bannerId],
+);
 
-  return result.rows[0]?.cloudinary_public_id ?? null;
+return result.rows[0]?.cloudinary_public_id ?? null;
 };
-
-
 
 ================================================
 FILE: src/repositories/admin.task.repository.ts
@@ -1789,53 +1755,51 @@ import { pool } from "../lib/db";
 import { AdminTaskListFilters, DBTaskRow, Task } from "../types/task.types";
 
 export const getAllTasks = async (
-  filters: AdminTaskListFilters,
+filters: AdminTaskListFilters,
 ): Promise<Task[] | null> => {
-  const conditions: string[] = [];
-  const values: unknown[] = [];
+const conditions: string[] = [];
+const values: unknown[] = [];
 
-  let paramIndex = 1;
+let paramIndex = 1;
 
-  if (filters.search) {
-    conditions.push(`title ILIKE $${paramIndex}`);
-    values.push(`%${filters.search}%`);
-    paramIndex++;
-  }
+if (filters.search) {
+conditions.push(`title ILIKE $${paramIndex}`);
+values.push(`%${filters.search}%`);
+paramIndex++;
+}
 
-  if (filters.status) {
-    conditions.push(`status = $${paramIndex}`);
-    values.push(filters.status);
-  }
+if (filters.status) {
+conditions.push(`status = $${paramIndex}`);
+values.push(filters.status);
+}
 
-  const whereClause =
-    conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+const whereClause =
+conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
 
-  const result = await pool.query<DBTaskRow>(
-    `SELECT id, title, status, user_id, created_at, updated_at
+const result = await pool.query<DBTaskRow>(
+`SELECT id, title, status, user_id, created_at, updated_at
     FROM support_tasks ${whereClause}
     ORDER BY created_at DESC`,
-    values,
-  );
+values,
+);
 
-  return result.rows ?? null;
+return result.rows ?? null;
 };
 
 export const updateTaskStatus = async (
-  taskId: string,
-  status: string,
+taskId: string,
+status: string,
 ): Promise<Task | null> => {
-  const result = await pool.query<DBTaskRow>(
-    `UPDATE support_tasks
+const result = await pool.query<DBTaskRow>(
+`UPDATE support_tasks
     SET status = $1, updated_at = NOW()
     WHERE id = $2
     RETURNING id, title, status, user_id, created_at, updated_at`,
-    [status, taskId],
-  );
+[status, taskId],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
-
-
 
 ================================================
 FILE: src/repositories/admin.users.repository.ts
@@ -1844,16 +1808,14 @@ import { pool } from "../lib/db";
 import { DBUserRow, User } from "../types/user.types";
 
 export const getUsers = async (): Promise<User[] | null> => {
-  const result = await pool.query<DBUserRow>(
-    `SELECT id, email, role, created_at
+const result = await pool.query<DBUserRow>(
+`SELECT id, email, role, created_at
     FROM users
     ORDER BY created_at DESC`,
-  );
+);
 
-  return result.rows ?? null;
+return result.rows ?? null;
 };
-
-
 
 ================================================
 FILE: src/repositories/user.repository.ts
@@ -1862,82 +1824,80 @@ import { pool } from "../lib/db";
 import { DBUserRow, DBUserWithPasswordRow, User } from "../types/user.types";
 
 export const findUserByEmail = async (email: string): Promise<User | null> => {
-  const result = await pool.query<DBUserRow>(
-    `SELECT id, email, role, created_at FROM users WHERE email = $1`,
-    [email],
-  );
+const result = await pool.query<DBUserRow>(
+`SELECT id, email, role, created_at FROM users WHERE email = $1`,
+[email],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
 
 export const createUser = async (
-  email: string,
-  passwordHash: string,
+email: string,
+passwordHash: string,
 ): Promise<User | null> => {
-  const result = await pool.query<DBUserWithPasswordRow>(
-    `INSERT INTO users (email, password_hash)
+const result = await pool.query<DBUserWithPasswordRow>(
+`INSERT INTO users (email, password_hash)
     VALUES ($1, $2)
     RETURNING id, email, role, created_at`,
-    [email, passwordHash],
-  );
+[email, passwordHash],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
 
 export const findUserByEmailWithPassword = async (
-  email: string,
+email: string,
 ): Promise<DBUserWithPasswordRow | null> => {
-  const result = await pool.query<DBUserWithPasswordRow>(
-    `SELECT id, email, password_hash, role, created_at
+const result = await pool.query<DBUserWithPasswordRow>(
+`SELECT id, email, password_hash, role, created_at
     FROM users WHERE email = $1`,
-    [email],
-  );
+[email],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
 
 export const findUserByGoogleId = async (
-  googleId: string,
+googleId: string,
 ): Promise<User | null> => {
-  const result = await pool.query<DBUserRow>(
-    `SELECT id, email, role, created_at
+const result = await pool.query<DBUserRow>(
+`SELECT id, email, role, created_at
     FROM users WHERE google_id = $1`,
-    [googleId],
-  );
+[googleId],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
 
 export const linkGoogleIdToUser = async (
-  userId: string,
-  googleId: string,
+userId: string,
+googleId: string,
 ): Promise<User> => {
-  const result = await pool.query<DBUserRow>(
-    `UPDATE users
+const result = await pool.query<DBUserRow>(
+`UPDATE users
     SET google_id = $1, updated_at = NOW()
     WHERE id = $2
     RETURNING id, email, role, google_id, updated_at`,
-    [googleId, userId],
-  );
+[googleId, userId],
+);
 
-  return result.rows[0];
+return result.rows[0];
 };
 
 export const createGoogleUser = async (
-  email: string,
-  googleId: string,
+email: string,
+googleId: string,
 ): Promise<User> => {
-  const result = await pool.query<DBUserRow>(
-    `INSERT into users (email, google_id)
+const result = await pool.query<DBUserRow>(
+`INSERT into users (email, google_id)
     VALUES ($1, $2)
     RETURNING id, email, role, google_id, created_at`,
-    [email, googleId],
-  );
+[email, googleId],
+);
 
-  return result.rows[0];
+return result.rows[0];
 };
-
-
 
 ================================================
 FILE: src/repositories/user.task.repository.ts
@@ -1946,77 +1906,75 @@ import { pool } from "../lib/db";
 import { DBTaskRow, Task } from "../types/task.types";
 
 export const createTask = async (
-  userId: string,
-  title: string,
+userId: string,
+title: string,
 ): Promise<Task> => {
-  const result = await pool.query<DBTaskRow>(
-    `INSERT INTO support_tasks (user_id, title)
+const result = await pool.query<DBTaskRow>(
+`INSERT INTO support_tasks (user_id, title)
     VALUES ($1, $2)
     RETURNING id, title, status, user_id, created_at, updated_at`,
-    [userId, title],
-  );
+[userId, title],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
 
 export const getTasksByUserId = async (
-  userId: string,
+userId: string,
 ): Promise<Task[] | null> => {
-  const result = await pool.query<DBTaskRow>(
-    `SELECT id, title, status, user_id, created_at, updated_at
+const result = await pool.query<DBTaskRow>(
+`SELECT id, title, status, user_id, created_at, updated_at
     FROM support_tasks WHERE user_id = $1
     ORDER BY created_at DESC`,
-    [userId],
-  );
+[userId],
+);
 
-  return result.rows ?? null;
+return result.rows ?? null;
 };
 
 export const getTaskByIdAndUserId = async (
-  taskId: string,
-  userId: string,
+taskId: string,
+userId: string,
 ): Promise<Task | null> => {
-  const result = await pool.query<DBTaskRow>(
-    `SELECT id, title, status, user_id, created_at, updated_at
+const result = await pool.query<DBTaskRow>(
+`SELECT id, title, status, user_id, created_at, updated_at
     FROM support_tasks WHERE id = $1 AND user_id = $2`,
-    [taskId, userId],
-  );
+[taskId, userId],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
 
 export const updateTaskTitle = async (
-  taskId: string,
-  userId: string,
-  title: string,
+taskId: string,
+userId: string,
+title: string,
 ): Promise<Task | null> => {
-  const result = await pool.query<DBTaskRow>(
-    `UPDATE support_tasks
+const result = await pool.query<DBTaskRow>(
+`UPDATE support_tasks
     SET title = $1, updated_at = NOW()
     WHERE id = $2 AND user_id = $3
     RETURNING id, title, status, user_id, created_at, updated_at`,
-    [title, taskId, userId],
-  );
+[title, taskId, userId],
+);
 
-  return result.rows[0] ?? null;
+return result.rows[0] ?? null;
 };
 
 export const deleteTask = async (
-  taskId: string,
-  userId: string,
+taskId: string,
+userId: string,
 ): Promise<boolean> => {
-  const result = await pool.query<DBTaskRow>(
-    `DELETE FROM support_tasks
+const result = await pool.query<DBTaskRow>(
+`DELETE FROM support_tasks
     WHERE id = $1 AND user_id = $2`,
-    [taskId, userId],
-  );
+[taskId, userId],
+);
 
-  // result.rowCount is the number of rows DB query affected/returned
-  // 1 > 0 → true; if rowCount is 0 (no rows deleted) 0 > 0 → false
-  return (result.rowCount ?? 0) > 0;
+// result.rowCount is the number of rows DB query affected/returned
+// 1 > 0 → true; if rowCount is 0 (no rows deleted) 0 > 0 → false
+return (result.rowCount ?? 0) > 0;
 };
-
-
 
 ================================================
 FILE: src/routes/admin.banner.routes.ts
@@ -2028,24 +1986,24 @@ import { uploadSingleBannerImage } from "../middleware/banner.middleware";
 import { bannerSchema } from "../validation/banner.schema";
 
 import {
-  createAdminBanner,
-  deleteAdminBanner,
-  getAdminBanners,
+createAdminBanner,
+deleteAdminBanner,
+getAdminBanners,
 } from "../services/admin.banner.service";
 
 export const adminBannerRouter = Router();
 adminBannerRouter.use(isAuthenticated, isAdmin);
 
 adminBannerRouter.post(
-  "/",
-  uploadSingleBannerImage,
-  async (req: Request, res: Response, next: NextFunction) => {
-    const parsed = bannerSchema.safeParse(req.file);
-    if (!parsed.success)
-      return res.status(400).json({
-        success: false,
-        message: parsed.error.issues[0].message ?? "Image is required.",
-      });
+"/",
+uploadSingleBannerImage,
+async (req: Request, res: Response, next: NextFunction) => {
+const parsed = bannerSchema.safeParse(req.file);
+if (!parsed.success)
+return res.status(400).json({
+success: false,
+message: parsed.error.issues[0].message ?? "Image is required.",
+});
 
     try {
       const file = parsed.data;
@@ -2059,14 +2017,15 @@ adminBannerRouter.post(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 adminBannerRouter.get(
-  "/",
-  async (_req: Request, res: Response, next: NextFunction) => {
-    try {
-      const banner = await getAdminBanners();
+"/",
+async (\_req: Request, res: Response, next: NextFunction) => {
+try {
+const banner = await getAdminBanners();
 
       res.status(200).json({
         success: true,
@@ -2076,15 +2035,16 @@ adminBannerRouter.get(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 adminBannerRouter.delete(
-  "/:bannerId",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const bannerId = req.params.bannerId as string;
-      await deleteAdminBanner(bannerId);
+"/:bannerId",
+async (req: Request, res: Response, next: NextFunction) => {
+try {
+const bannerId = req.params.bannerId as string;
+await deleteAdminBanner(bannerId);
 
       res.status(200).json({
         success: true,
@@ -2093,10 +2053,9 @@ adminBannerRouter.delete(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
-
-
 
 ================================================
 FILE: src/routes/admin.task.routes.ts
@@ -2107,8 +2066,8 @@ import { isAdmin } from "../middleware/admin.middleware";
 import { AdminTaskListQuery } from "../types/task.types";
 
 import {
-  getAdminTasks,
-  updateAdminTaskStatus,
+getAdminTasks,
+updateAdminTaskStatus,
 } from "../services/admin.task.service";
 
 import { taskStatusSchema } from "../validation/task.schema";
@@ -2117,10 +2076,10 @@ export const adminTaskRouter = Router();
 adminTaskRouter.use(isAuthenticated, isAdmin); // protects all routes
 
 adminTaskRouter.get(
-  "/",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const tasks = await getAdminTasks(req.query as AdminTaskListQuery);
+"/",
+async (req: Request, res: Response, next: NextFunction) => {
+try {
+const tasks = await getAdminTasks(req.query as AdminTaskListQuery);
 
       res.status(200).json({
         success: true,
@@ -2130,19 +2089,20 @@ adminTaskRouter.get(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 // update task status
 adminTaskRouter.patch(
-  "/:taskId/status",
-  async (req: Request, res: Response, next: NextFunction) => {
-    const parsed = taskStatusSchema.safeParse(req.body.status);
-    if (!parsed.success)
-      return res.status(400).json({
-        success: false,
-        message: parsed.error.issues[0].message ?? "Task status is required.",
-      });
+"/:taskId/status",
+async (req: Request, res: Response, next: NextFunction) => {
+const parsed = taskStatusSchema.safeParse(req.body.status);
+if (!parsed.success)
+return res.status(400).json({
+success: false,
+message: parsed.error.issues[0].message ?? "Task status is required.",
+});
 
     try {
       const status = parsed.data;
@@ -2157,10 +2117,9 @@ adminTaskRouter.patch(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
-
-
 
 ================================================
 FILE: src/routes/admin.users.routes.ts
@@ -2175,10 +2134,10 @@ adminUsersRouter.use(isAuthenticated, isAdmin); // protects all routes
 
 // fetch all users
 adminUsersRouter.get(
-  "/",
-  async (_req: Request, res: Response, next: NextFunction) => {
-    try {
-      const users = await getAllUsers();
+"/",
+async (\_req: Request, res: Response, next: NextFunction) => {
+try {
+const users = await getAllUsers();
 
       res.status(200).json({
         success: true,
@@ -2188,10 +2147,9 @@ adminUsersRouter.get(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
-
-
 
 ================================================
 FILE: src/routes/auth.routes.ts
@@ -2199,10 +2157,10 @@ FILE: src/routes/auth.routes.ts
 import { Router, Request, Response, NextFunction } from "express";
 import { authSchema } from "../validation/auth.schema";
 import {
-  loginUser,
-  loginWithGoogle,
-  registerUser,
-  startGoogleLogin,
+loginUser,
+loginWithGoogle,
+registerUser,
+startGoogleLogin,
 } from "../services/auth.service";
 import { isAuthenticated } from "../middleware/auth.middleware";
 import { isAdmin } from "../middleware/admin.middleware";
@@ -2210,15 +2168,15 @@ import { isAdmin } from "../middleware/admin.middleware";
 export const authRouter = Router();
 
 authRouter.post(
-  "/register",
-  async (req: Request, res: Response, next: NextFunction) => {
-    const parsed = authSchema.safeParse(req.body);
-    if (!parsed.success)
-      return res.status(400).json({
-        success: false,
-        message:
-          parsed.error.issues[0].message ?? "Email and password are required.",
-      });
+"/register",
+async (req: Request, res: Response, next: NextFunction) => {
+const parsed = authSchema.safeParse(req.body);
+if (!parsed.success)
+return res.status(400).json({
+success: false,
+message:
+parsed.error.issues[0].message ?? "Email and password are required.",
+});
 
     try {
       const { email, password } = parsed.data;
@@ -2231,19 +2189,20 @@ authRouter.post(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 authRouter.post(
-  "/login",
-  async (req: Request, res: Response, next: NextFunction) => {
-    const parsed = authSchema.safeParse(req.body);
-    if (!parsed.success)
-      return res.status(400).json({
-        success: false,
-        message:
-          parsed.error.issues[0].message ?? "Email and password are required.",
-      });
+"/login",
+async (req: Request, res: Response, next: NextFunction) => {
+const parsed = authSchema.safeParse(req.body);
+if (!parsed.success)
+return res.status(400).json({
+success: false,
+message:
+parsed.error.issues[0].message ?? "Email and password are required.",
+});
 
     try {
       const { email, password } = parsed.data;
@@ -2257,20 +2216,21 @@ authRouter.post(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
-authRouter.get("/google", async (_req: Request, res: Response) => {
-  const googleAuthUrl = startGoogleLogin();
-  res.redirect(googleAuthUrl);
+authRouter.get("/google", async (\_req: Request, res: Response) => {
+const googleAuthUrl = startGoogleLogin();
+res.redirect(googleAuthUrl);
 });
 
 authRouter.get(
-  "/google/callback",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const code = req.query.code as string | undefined;
-      const { accessToken } = await loginWithGoogle(code ?? "");
+"/google/callback",
+async (req: Request, res: Response, next: NextFunction) => {
+try {
+const code = req.query.code as string | undefined;
+const { accessToken } = await loginWithGoogle(code ?? "");
 
       res.status(200).json({
         success: true,
@@ -2280,23 +2240,22 @@ authRouter.get(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 // get current user information
 authRouter.get(
-  "/me",
-  isAuthenticated,
-  isAdmin,
-  (req: Request, res: Response) => {
-    res.status(200).json({
-      success: true,
-      data: { user: req.user },
-    });
-  },
+"/me",
+isAuthenticated,
+isAdmin,
+(req: Request, res: Response) => {
+res.status(200).json({
+success: true,
+data: { user: req.user },
+});
+},
 );
-
-
 
 ================================================
 FILE: src/routes/health.routes.ts
@@ -2305,14 +2264,12 @@ import { Router } from "express";
 
 export const healthRouter = Router();
 
-healthRouter.get("/health", (_req, res, _next) => {
-  res.status(200).json({
-    success: true,
-    message: "Health route is working.",
-  });
+healthRouter.get("/health", (\_req, res, \_next) => {
+res.status(200).json({
+success: true,
+message: "Health route is working.",
 });
-
-
+});
 
 ================================================
 FILE: src/routes/index.ts
@@ -2334,8 +2291,6 @@ apiRouter.use("/admin/tasks", adminTaskRouter);
 apiRouter.use("/admin/users", adminUsersRouter);
 apiRouter.use("/admin/banners", adminBannerRouter);
 
-
-
 ================================================
 FILE: src/routes/user.task.routes.ts
 ================================================
@@ -2344,25 +2299,25 @@ import { isAuthenticated } from "../middleware/auth.middleware";
 import { taskSchema } from "../validation/task.schema";
 
 import {
-  createUserTask,
-  deleteUserTask,
-  getUserTasks,
-  getUserTaskById,
-  updateUserTask,
+createUserTask,
+deleteUserTask,
+getUserTasks,
+getUserTaskById,
+updateUserTask,
 } from "../services/user.task.service";
 
 export const userTaskRouter = Router();
 userTaskRouter.use(isAuthenticated); // protects all routes with isAuthenticated
 
 userTaskRouter.post(
-  "/",
-  async (req: Request, res: Response, next: NextFunction) => {
-    const parsed = taskSchema.safeParse(req.body);
-    if (!parsed.success)
-      return res.status(400).json({
-        success: false,
-        message: parsed.error.issues[0].message ?? "Task title is required.",
-      });
+"/",
+async (req: Request, res: Response, next: NextFunction) => {
+const parsed = taskSchema.safeParse(req.body);
+if (!parsed.success)
+return res.status(400).json({
+success: false,
+message: parsed.error.issues[0].message ?? "Task title is required.",
+});
 
     try {
       const { title } = parsed.data;
@@ -2376,14 +2331,15 @@ userTaskRouter.post(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 userTaskRouter.get(
-  "/",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const tasks = await getUserTasks(req.user!.userId);
+"/",
+async (req: Request, res: Response, next: NextFunction) => {
+try {
+const tasks = await getUserTasks(req.user!.userId);
 
       res.status(200).json({
         success: true,
@@ -2393,15 +2349,16 @@ userTaskRouter.get(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 userTaskRouter.get(
-  "/:taskId",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const taskId = req.params.taskId as string;
-      const task = await getUserTaskById(taskId, req.user!.userId);
+"/:taskId",
+async (req: Request, res: Response, next: NextFunction) => {
+try {
+const taskId = req.params.taskId as string;
+const task = await getUserTaskById(taskId, req.user!.userId);
 
       res.status(200).json({
         success: true,
@@ -2411,18 +2368,19 @@ userTaskRouter.get(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 userTaskRouter.patch(
-  "/:taskId",
-  async (req: Request, res: Response, next: NextFunction) => {
-    const parsed = taskSchema.safeParse(req.body);
-    if (!parsed.success)
-      return res.status(400).json({
-        success: false,
-        message: parsed.error.issues[0].message ?? "Task title is required.",
-      });
+"/:taskId",
+async (req: Request, res: Response, next: NextFunction) => {
+const parsed = taskSchema.safeParse(req.body);
+if (!parsed.success)
+return res.status(400).json({
+success: false,
+message: parsed.error.issues[0].message ?? "Task title is required.",
+});
 
     try {
       const { title } = parsed.data;
@@ -2437,15 +2395,16 @@ userTaskRouter.patch(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
 
 userTaskRouter.delete(
-  "/:taskId",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const taskId = req.params.taskId as string;
-      await deleteUserTask(taskId, req.user!.userId);
+"/:taskId",
+async (req: Request, res: Response, next: NextFunction) => {
+try {
+const taskId = req.params.taskId as string;
+await deleteUserTask(taskId, req.user!.userId);
 
       res.status(200).json({
         success: true,
@@ -2454,10 +2413,9 @@ userTaskRouter.delete(
     } catch (error) {
       next(error);
     }
-  },
+
+},
 );
-
-
 
 ================================================
 FILE: src/services/admin.banner.service.ts
@@ -2466,117 +2424,113 @@ import { uploadBannerImageToCloudinary } from "../lib/cloudinary";
 import { Banner } from "../types/banner.types";
 
 import {
-  clearBannersCache,
-  getBannersFromCache,
-  setBannerCache,
+clearBannersCache,
+getBannersFromCache,
+setBannerCache,
 } from "../lib/caching/banner.cache";
 
 import {
-  createBanner,
-  deleteBannerById,
-  getAllBanners,
+createBanner,
+deleteBannerById,
+getAllBanners,
 } from "../repositories/admin.banner.repository";
 import { addDeleteCloudinaryImageJob } from "../queues/delete-cloudinary-image.queue";
 
 export const createAdminBanner = async (
-  file: Express.Multer.File | undefined,
+file: Express.Multer.File | undefined,
 ): Promise<Banner> => {
-  if (!file?.buffer) throw new Error("Image type is invalid.");
+if (!file?.buffer) throw new Error("Image type is invalid.");
 
-  const { secureUrl, publicId } = await uploadBannerImageToCloudinary(
-    file.buffer,
-    {
-      folder: "nodejs-capstone-project",
-    },
-  );
+const { secureUrl, publicId } = await uploadBannerImageToCloudinary(
+file.buffer,
+{
+folder: "nodejs-capstone-project",
+},
+);
 
-  if (!secureUrl || !publicId)
-    throw new Error("Cloudinary secureUrl or publicId error.");
+if (!secureUrl || !publicId)
+throw new Error("Cloudinary secureUrl or publicId error.");
 
-  const banner = await createBanner(secureUrl, publicId);
-  if (!banner) throw new Error("Unable to create Banner.");
+const banner = await createBanner(secureUrl, publicId);
+if (!banner) throw new Error("Unable to create Banner.");
 
-  // invalidate the cache
-  await clearBannersCache();
+// invalidate the cache
+await clearBannersCache();
 
-  return banner;
+return banner;
 };
 
 export const getAdminBanners = async (): Promise<Banner[]> => {
-  const getCachedBanners = await getBannersFromCache();
-  if (getCachedBanners) return getCachedBanners;
+const getCachedBanners = await getBannersFromCache();
+if (getCachedBanners) return getCachedBanners;
 
-  // if no cache data, fetch data from DB
-  const banners = await getAllBanners();
-  if (!banners) throw new Error("Banners not found");
+// if no cache data, fetch data from DB
+const banners = await getAllBanners();
+if (!banners) throw new Error("Banners not found");
 
-  // set data to cache
-  await setBannerCache(banners);
+// set data to cache
+await setBannerCache(banners);
 
-  return banners;
+return banners;
 };
 
 export const deleteAdminBanner = async (bannerId: string): Promise<void> => {
-  // delete from db and get the public id
-  const publicId = await deleteBannerById(bannerId);
-  if (!publicId) throw new Error("Banner not found");
+// delete from db and get the public id
+const publicId = await deleteBannerById(bannerId);
+if (!publicId) throw new Error("Banner not found");
 
-  await clearBannersCache();
+await clearBannersCache();
 
-  // add BULLMQ job
-  await addDeleteCloudinaryImageJob(publicId);
+// add BULLMQ job
+await addDeleteCloudinaryImageJob(publicId);
 };
-
-
 
 ================================================
 FILE: src/services/admin.task.service.ts
 ================================================
 import {
-  TaskStatus,
-  AdminTaskListQuery,
-  AdminTaskListResponse,
-  Task,
+TaskStatus,
+AdminTaskListQuery,
+AdminTaskListResponse,
+Task,
 } from "../types/task.types";
 
 import {
-  getAllTasks,
-  updateTaskStatus,
+getAllTasks,
+updateTaskStatus,
 } from "../repositories/admin.task.repository";
 
 import { TASK_STATUS } from "../utils/constants";
 
 export const getAdminTasks = async (
-  query: AdminTaskListQuery,
+query: AdminTaskListQuery,
 ): Promise<AdminTaskListResponse> => {
-  const search = query.search?.trim() || undefined;
-  const status = query.status?.trim() || undefined;
+const search = query.search?.trim() || undefined;
+const status = query.status?.trim() || undefined;
 
-  if (status && !TASK_STATUS.includes(status as TaskStatus))
-    throw new Error("Status must either be open, inprogress or resolved");
+if (status && !TASK_STATUS.includes(status as TaskStatus))
+throw new Error("Status must either be open, inprogress or resolved");
 
-  const tasks = await getAllTasks({ search, status });
-  if (!tasks) throw new Error("Tasks not found.");
+const tasks = await getAllTasks({ search, status });
+if (!tasks) throw new Error("Tasks not found.");
 
-  return {
-    tasks,
-  };
+return {
+tasks,
+};
 };
 
 export const updateAdminTaskStatus = async (
-  taskId: string,
-  status: unknown,
+taskId: string,
+status: unknown,
 ): Promise<Task> => {
-  if (typeof status !== "string" || !TASK_STATUS.includes(status as TaskStatus))
-    throw new Error("Status must either be open, inprogress or resolved");
+if (typeof status !== "string" || !TASK_STATUS.includes(status as TaskStatus))
+throw new Error("Status must either be open, inprogress or resolved");
 
-  const task = await updateTaskStatus(taskId, status);
-  if (!task) throw new Error("Tasks not found.");
+const task = await updateTaskStatus(taskId, status);
+if (!task) throw new Error("Tasks not found.");
 
-  return task;
+return task;
 };
-
-
 
 ================================================
 FILE: src/services/admin.users.service.ts
@@ -2585,24 +2539,22 @@ import { getUsers } from "../repositories/admin.users.repository";
 import { User } from "../types/user.types";
 
 export const getAllUsers = async (): Promise<User[]> => {
-  const users = await getUsers();
-  if (!users) throw new Error("Users not found.");
+const users = await getUsers();
+if (!users) throw new Error("Users not found.");
 
-  return users;
+return users;
 };
-
-
 
 ================================================
 FILE: src/services/auth.service.ts
 ================================================
 import {
-  createGoogleUser,
-  createUser,
-  findUserByEmail,
-  findUserByEmailWithPassword,
-  findUserByGoogleId,
-  linkGoogleIdToUser,
+createGoogleUser,
+createUser,
+findUserByEmail,
+findUserByEmailWithPassword,
+findUserByGoogleId,
+linkGoogleIdToUser,
 } from "../repositories/user.repository";
 
 import bcrypt from "bcryptjs";
@@ -2612,64 +2564,64 @@ import { getGoogleAuthUrl, getGoogleUserFromAuthCode } from "../lib/google";
 import { User } from "../types/user.types";
 
 export const registerUser = async (
-  email: string,
-  password: string,
+email: string,
+password: string,
 ): Promise<void> => {
-  const normalizeEmail = email.toLowerCase().trim();
+const normalizeEmail = email.toLowerCase().trim();
 
-  //  check if user already exists
-  const existingUser = await findUserByEmail(normalizeEmail);
-  if (existingUser) throw new Error("Email already exists.");
+// check if user already exists
+const existingUser = await findUserByEmail(normalizeEmail);
+if (existingUser) throw new Error("Email already exists.");
 
-  const passwordHash = await bcrypt.hash(password, BCRYPT_SALT_NUMBER);
-  await createUser(normalizeEmail, passwordHash);
+const passwordHash = await bcrypt.hash(password, BCRYPT_SALT_NUMBER);
+await createUser(normalizeEmail, passwordHash);
 };
 
 export const loginUser = async (
-  email: string,
-  password: string,
+email: string,
+password: string,
 ): Promise<{ accessToken: string }> => {
-  const normalizeEmail = email.toLowerCase().trim();
+const normalizeEmail = email.toLowerCase().trim();
 
-  // check if user exists in db
-  const user = await findUserByEmailWithPassword(normalizeEmail);
-  if (!user?.password_hash) throw new Error("Invalid email or password.");
+// check if user exists in db
+const user = await findUserByEmailWithPassword(normalizeEmail);
+if (!user?.password_hash) throw new Error("Invalid email or password.");
 
-  // compare password to db password hash
-  const isPasswordValid = await bcrypt.compare(password, user?.password_hash);
-  if (!isPasswordValid) throw new Error("Invalid email or password.");
+// compare password to db password hash
+const isPasswordValid = await bcrypt.compare(password, user?.password_hash);
+if (!isPasswordValid) throw new Error("Invalid email or password.");
 
-  const accessToken = signAccessToken({
-    userId: user?.id,
-    email: user?.email,
-    role: user?.role,
-  });
+const accessToken = signAccessToken({
+userId: user?.id,
+email: user?.email,
+role: user?.role,
+});
 
-  return { accessToken };
+return { accessToken };
 };
 
 // google auth
 export const startGoogleLogin = (): string => {
-  return getGoogleAuthUrl();
+return getGoogleAuthUrl();
 };
 
 const createAccessTokenForUser = (user: User): string => {
-  return signAccessToken({
-    userId: user.id,
-    email: user.email,
-    role: user.role,
-  });
+return signAccessToken({
+userId: user.id,
+email: user.email,
+role: user.role,
+});
 };
 
 export const loginWithGoogle = async (
-  code: string,
+code: string,
 ): Promise<{ accessToken: string }> => {
-  const googleProfile = await getGoogleUserFromAuthCode(code);
+const googleProfile = await getGoogleUserFromAuthCode(code);
 
-  let user = await findUserByGoogleId(googleProfile.googleId);
+let user = await findUserByGoogleId(googleProfile.googleId);
 
-  if (!user) {
-    user = await findUserByEmail(googleProfile.email);
+if (!user) {
+user = await findUserByEmail(googleProfile.email);
 
     if (user) {
       // link google account to the existing email
@@ -2681,128 +2633,123 @@ export const loginWithGoogle = async (
         googleProfile.googleId,
       );
     }
-  }
 
-  const accessToken = createAccessTokenForUser(user);
-  return { accessToken };
+}
+
+const accessToken = createAccessTokenForUser(user);
+return { accessToken };
 };
-
-
 
 ================================================
 FILE: src/services/user.task.service.ts
 ================================================
 import {
-  clearUserTasksCache,
-  getUserTasksFromCache,
-  getUserTaskFromCacheById,
-  setUserTasksCache,
-  setUserTaskCacheById,
-  clearUserTasksCacheById,
+clearUserTasksCache,
+getUserTasksFromCache,
+getUserTaskFromCacheById,
+setUserTasksCache,
+setUserTaskCacheById,
+clearUserTasksCacheById,
 } from "../lib/caching/user.task.cache";
 
 import {
-  createTask,
-  deleteTask,
-  getTaskByIdAndUserId,
-  getTasksByUserId,
-  updateTaskTitle,
+createTask,
+deleteTask,
+getTaskByIdAndUserId,
+getTasksByUserId,
+updateTaskTitle,
 } from "../repositories/user.task.repository";
 
 import { Task } from "../types/task.types";
 
 export const createUserTask = async (
-  userId: string,
-  title: string,
+userId: string,
+title: string,
 ): Promise<Task> => {
-  const normalizeTitle = title.trim();
-  const createdTask = await createTask(userId, normalizeTitle);
+const normalizeTitle = title.trim();
+const createdTask = await createTask(userId, normalizeTitle);
 
-  // invalidate the cache
-  await clearUserTasksCache();
+// invalidate the cache
+await clearUserTasksCache();
 
-  return createdTask;
+return createdTask;
 };
 
 export const getUserTasks = async (userId: string): Promise<Task[]> => {
-  const getCachedUserTasks = await getUserTasksFromCache();
-  if (getCachedUserTasks) return getCachedUserTasks;
+const getCachedUserTasks = await getUserTasksFromCache();
+if (getCachedUserTasks) return getCachedUserTasks;
 
-  // if no cache data, fetch data from DB
-  const tasks = await getTasksByUserId(userId);
-  if (!tasks) throw new Error("Tasks not found");
+// if no cache data, fetch data from DB
+const tasks = await getTasksByUserId(userId);
+if (!tasks) throw new Error("Tasks not found");
 
-  // set data to cache
-  await setUserTasksCache(tasks);
+// set data to cache
+await setUserTasksCache(tasks);
 
-  return tasks;
+return tasks;
 };
 
 export const getUserTaskById = async (
-  taskId: string,
-  userId: string,
+taskId: string,
+userId: string,
 ): Promise<Task> => {
-  const getCachedUserTaskWithId = await getUserTaskFromCacheById(taskId);
-  if (getCachedUserTaskWithId) return getCachedUserTaskWithId;
+const getCachedUserTaskWithId = await getUserTaskFromCacheById(taskId);
+if (getCachedUserTaskWithId) return getCachedUserTaskWithId;
 
-  // if no cache data, fetch data from DB
-  const task = await getTaskByIdAndUserId(taskId, userId);
-  if (!task) throw new Error("Task not found.");
+// if no cache data, fetch data from DB
+const task = await getTaskByIdAndUserId(taskId, userId);
+if (!task) throw new Error("Task not found.");
 
-  // set data to cache
-  await setUserTaskCacheById(task);
+// set data to cache
+await setUserTaskCacheById(task);
 
-  return task;
+return task;
 };
 
 export const updateUserTask = async (
-  taskId: string,
-  userId: string,
-  title: string,
+taskId: string,
+userId: string,
+title: string,
 ): Promise<Task> => {
-  const normalizeTitle = title.trim();
-  const task = await updateTaskTitle(taskId, userId, normalizeTitle);
-  if (!task) throw new Error("Task not found.");
+const normalizeTitle = title.trim();
+const task = await updateTaskTitle(taskId, userId, normalizeTitle);
+if (!task) throw new Error("Task not found.");
 
-  // invalidate the cache
-  await clearUserTasksCache(); // clears cache list
-  await clearUserTasksCacheById(taskId); // clears single task
+// invalidate the cache
+await clearUserTasksCache(); // clears cache list
+await clearUserTasksCacheById(taskId); // clears single task
 
-  return task;
+return task;
 };
 
 export const deleteUserTask = async (
-  taskId: string,
-  userId: string,
+taskId: string,
+userId: string,
 ): Promise<void> => {
-  const deletedTask = await deleteTask(taskId, userId);
-  if (!deletedTask) throw new Error("Task not found.");
+const deletedTask = await deleteTask(taskId, userId);
+if (!deletedTask) throw new Error("Task not found.");
 
-  // invalidate the cache
-  await clearUserTasksCache(); // clears cache list
-  await clearUserTasksCacheById(taskId); // clears single task
+// invalidate the cache
+await clearUserTasksCache(); // clears cache list
+await clearUserTasksCacheById(taskId); // clears single task
 };
-
-
 
 ================================================
 FILE: src/types/banner.types.ts
 ================================================
 export type Banner = {
-  id: string;
-  image_url: string;
-  cloudinary_public_id: string;
-  created_at: Date;
-  updated_at: Date;
+id: string;
+image_url: string;
+cloudinary_public_id: string;
+created_at: Date;
+updated_at: Date;
 };
 
 export type DBBannerRow = Banner;
 
 export type DeleteCloudinaryImageJobDataType = {
-  publicId: string;
+publicId: string;
 };
-
-
 
 ================================================
 FILE: src/types/express.d.ts
@@ -2810,26 +2757,22 @@ FILE: src/types/express.d.ts
 import { TokenPayload } from "./user.types";
 
 declare global {
-  namespace Express {
-    interface Request {
-      user?: TokenPayload;
-    }
-  }
+namespace Express {
+interface Request {
+user?: TokenPayload;
+}
+}
 }
 
 export {};
-
-
 
 ================================================
 FILE: src/types/google.types.ts
 ================================================
 export type GoogleUserProfile = {
-  googleId: string;
-  email: string;
+googleId: string;
+email: string;
 };
-
-
 
 ================================================
 FILE: src/types/task.types.ts
@@ -2837,62 +2780,58 @@ FILE: src/types/task.types.ts
 import { TASK_STATUS } from "../utils/constants";
 
 export type Task = {
-  id: string;
-  title: string;
-  status: string;
-  user_id: string;
-  created_at: Date;
-  updated_at: Date;
+id: string;
+title: string;
+status: string;
+user_id: string;
+created_at: Date;
+updated_at: Date;
 };
 
 export type DBTaskRow = Task;
 
 export type AdminTaskListQuery = {
-  search?: string;
-  status: string;
+search?: string;
+status: string;
 };
 
 export type AdminTaskListFilters = {
-  search?: string;
-  status?: string;
+search?: string;
+status?: string;
 };
 
 export type AdminTaskListResponse = {
-  tasks: Task[];
+tasks: Task[];
 };
 
 export type TaskStatus = (typeof TASK_STATUS)[number];
-
-
 
 ================================================
 FILE: src/types/user.types.ts
 ================================================
 export type User = {
-  id: string;
-  email: string;
-  role: string;
-  created_at: Date;
+id: string;
+email: string;
+role: string;
+created_at: Date;
 };
 
 export type DBUserRow = {
-  id: string;
-  email: string;
-  role: string;
-  created_at: Date;
+id: string;
+email: string;
+role: string;
+created_at: Date;
 };
 
 export type DBUserWithPasswordRow = DBUserRow & {
-  password_hash: string | null;
+password_hash: string | null;
 };
 
 export type TokenPayload = {
-  userId: string;
-  email: string;
-  role: string;
+userId: string;
+email: string;
+role: string;
 };
-
-
 
 ================================================
 FILE: src/utils/constants.ts
@@ -2905,7 +2844,7 @@ export const MAX_TASK_TITLE_LENGTH = 150;
 
 export const TASK_STATUS = ["OPEN", "IN_PROGRESS", "RESOLVED"] as const;
 
-export const MAX_IMAGE_FILE_SIZE = 10 * 1024 * 1024; //10mb
+export const MAX_BANNER_IMAGE_FILE_SIZE = 10 _ 1024 _ 1024; //10mb
 
 // caching
 export const ADMIN_BANNERS_CACHE_KEY = "admin:banners";
@@ -2918,8 +2857,6 @@ export const USER_TASKS_CACHE_TTL_SECONDS = 60;
 export const QUEUE_NAME = "cloudinary-jobs";
 export const DELETE_CLOUDINARY_IMAGE_JOB = "delete-cloudinary-image";
 
-
-
 ================================================
 FILE: src/validation/auth.schema.ts
 ================================================
@@ -2927,35 +2864,31 @@ import { z } from "zod";
 import { PASSWORD_LENGTH } from "../utils/constants";
 
 export const authSchema = z.object({
-  email: z.email(),
-  password: z
-    .string()
-    .min(
-      PASSWORD_LENGTH,
-      `Password must be at least ${PASSWORD_LENGTH} characters long.`,
-    ),
+email: z.email(),
+password: z
+.string()
+.min(
+PASSWORD_LENGTH,
+`Password must be at least ${PASSWORD_LENGTH} characters long.`,
+),
 });
-
-
 
 ================================================
 FILE: src/validation/banner.schema.ts
 ================================================
 import { z } from "zod";
-import { MAX_IMAGE_FILE_SIZE } from "../utils/constants";
+import { MAX_BANNER_IMAGE_FILE_SIZE } from "../utils/constants";
 
 export const bannerSchema = z
-  .custom<Express.Multer.File>((file) => !!file, "Image file is required.")
-  .refine(
-    (file) => file?.size <= MAX_IMAGE_FILE_SIZE,
-    "File size must not exceed 10MB.",
-  )
-  .refine(
-    (file) => file?.mimetype?.startsWith("image/"),
-    "Only image files are allowed.",
-  );
-
-
+.custom<Express.Multer.File>((file) => !!file, "Image file is required.")
+.refine(
+(file) => file?.size <= MAX_BANNER_IMAGE_FILE_SIZE,
+"File size must not exceed 10MB.",
+)
+.refine(
+(file) => file?.mimetype?.startsWith("image/"),
+"Only image files are allowed.",
+);
 
 ================================================
 FILE: src/validation/task.schema.ts
@@ -2963,42 +2896,40 @@ FILE: src/validation/task.schema.ts
 import { z } from "zod";
 
 import {
-  MAX_TASK_TITLE_LENGTH,
-  MIN_TASK_TITLE_LENGTH,
-  TASK_STATUS,
+MAX_TASK_TITLE_LENGTH,
+MIN_TASK_TITLE_LENGTH,
+TASK_STATUS,
 } from "../utils/constants";
 
 export const taskSchema = z.object({
-  title: z
-    .string()
-    .min(
-      MIN_TASK_TITLE_LENGTH,
-      `Title must be at least ${MIN_TASK_TITLE_LENGTH} characters long.`,
-    )
-    .max(
-      MAX_TASK_TITLE_LENGTH,
-      `Title cannot be at longer than ${MAX_TASK_TITLE_LENGTH} characters.`,
-    ),
+title: z
+.string()
+.min(
+MIN_TASK_TITLE_LENGTH,
+`Title must be at least ${MIN_TASK_TITLE_LENGTH} characters long.`,
+)
+.max(
+MAX_TASK_TITLE_LENGTH,
+`Title cannot be at longer than ${MAX_TASK_TITLE_LENGTH} characters.`,
+),
 });
 
 export const taskStatusSchema = z.enum(TASK_STATUS);
 
 export const adminUpdateTaskSchema = z.object({
-  title: z
-    .string()
-    .min(
-      MIN_TASK_TITLE_LENGTH,
-      `Title must be at least ${MIN_TASK_TITLE_LENGTH} characters long.`,
-    )
-    .max(
-      MAX_TASK_TITLE_LENGTH,
-      `Title cannot be at longer than ${MAX_TASK_TITLE_LENGTH} characters.`,
-    )
-    .optional(),
-  status: taskStatusSchema.optional(),
+title: z
+.string()
+.min(
+MIN_TASK_TITLE_LENGTH,
+`Title must be at least ${MIN_TASK_TITLE_LENGTH} characters long.`,
+)
+.max(
+MAX_TASK_TITLE_LENGTH,
+`Title cannot be at longer than ${MAX_TASK_TITLE_LENGTH} characters.`,
+)
+.optional(),
+status: taskStatusSchema.optional(),
 });
-
-
 
 ================================================
 FILE: src/workers/delete-cloudinary-image.worker.ts
@@ -3011,27 +2942,26 @@ import { bullmqConnection } from "../lib/redis";
 import { logger } from "../lib/logger";
 
 export const deleteCloudinaryImageWorker = new Worker(
-  QUEUE_NAME,
-  async (job) => {
-    if (job.name !== DELETE_CLOUDINARY_IMAGE_JOB) return;
+QUEUE_NAME,
+async (job) => {
+if (job.name !== DELETE_CLOUDINARY_IMAGE_JOB) return;
 
     const data = job.data as DeleteCloudinaryImageJobDataType;
 
     await deleteBannerImageFromCloudinary(data.publicId);
-  },
-  {
-    connection: bullmqConnection,
-  },
+
+},
+{
+connection: bullmqConnection,
+},
 );
 
 deleteCloudinaryImageWorker.on("completed", (job) =>
-  logger.info(`Cloudinary delete job completed, ${job.id}`),
+logger.info(`Cloudinary delete job completed, ${job.id}`),
 );
 
 deleteCloudinaryImageWorker.on("failed", (job, error) =>
-  logger.error({ err: error, jobId: job?.id }, "Cloudinary delete job failed"),
+logger.error({ err: error, jobId: job?.id }, "Cloudinary delete job failed"),
 );
 
 logger.info("Delete Cloudinary image worker started.");
-
-

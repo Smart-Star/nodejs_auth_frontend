@@ -22,8 +22,7 @@ export function SettingsNav() {
               "w-full rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
               isActive
                 ? "bg-sidebar-accent/30"
-                : // ? "bg-sidebar-accent/30 text-sky-800 dark:text-sky-400"
-                  "text-foreground/75 hover:text-accent-foreground",
+                : "text-foreground/75 hover:text-accent-foreground",
             )}>
             {item.label}
           </Link>

@@ -13,7 +13,7 @@ export default async function SettingsLayout({
         <SettingsNav />
       </div>
 
-      <Separator orientation='vertical' className='ml-2 mr-10' />
+      <Separator orientation='vertical' className='ml-6 mr-14' />
 
       <div className='basis-[85%]'>{children}</div>
     </Card>

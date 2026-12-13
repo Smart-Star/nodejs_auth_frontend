@@ -3,18 +3,6 @@ import { jwtDecode } from "jwt-decode";
 import { UserJwtPayload } from "@/types/user.types";
 
 export async function getSession(): Promise<UserJwtPayload | null> {
-  // return {
-  //   userId: "mock-admin-id",
-  //   email: "admin@test.com",
-  //   role: "ADMIN",
-  // };
-
-  // return {
-  //   userId: "mock-user-id",
-  //   email: "user@test.com",
-  //   role: "USER",
-  // };
-
   const cookieStore = await cookies();
   const token = cookieStore.get("token")?.value;
 

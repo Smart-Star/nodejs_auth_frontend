@@ -1,13 +1,18 @@
-import { getSession } from "@/lib/session";
+import { Suspense } from "react";
+import { getUserProfileDataAction } from "@/actions/user.actions";
 import { EditProfile } from "@/components/dashboard/settings/edit-profile";
 
-export default async function EditProfilePge() {
-  const user = await getSession();
-  if (!user) return null;
+async function EditProfileContent() {
+  const userProfile = await getUserProfileDataAction();
+  if (!userProfile.data) return null;
 
+  return <EditProfile user={userProfile.data} />;
+}
+
+export default async function EditProfilePge() {
   return (
-    <div className=''>
-      <EditProfile user={user!} />;
-    </div>
+    <Suspense fallback={<div className='p-4 text-sm'>Loading profile...</div>}>
+      <EditProfileContent />
+    </Suspense>
   );
 }
